@@ -1,4 +1,4 @@
-function main()
+function main() // FO
 {
     RegisterSignal("StartBurnCardEffect")
     IncludeScript( "_burncards_shared" );
@@ -542,10 +542,14 @@ function ChangeOnDeckBurnCardToActive( player )
 {
     local cardIndex = GetPlayerBurnCardOnDeckIndex( player )
 
-    if( cardIndex == -1 )
+    if( cardIndex == -1 || cardIndex == null )
         return
 
     local cardRef = player.GetPersistentVar( _GetActiveBurnCardsPersDataPrefix() + "[" + cardIndex + "].cardRef" )
+
+    // ADDED: Validate cardRef before proceeding
+    if( cardRef == null || !( cardRef in level.burnCardsByName ) )
+        return
 
     local idx = GetBurnCardIndexByRef( cardRef )
 
@@ -862,7 +866,8 @@ function RunSpawnBurnCard( player, cardRef )
 			else
 				pilotSettings = "pilot_spectre"
 
-            SetPlayerSetFile( player, pilotSettings )
+            player.SetPlayerSettings( pilotSettings )
+            player.SetPlayerPilotSettings( pilotSettings )
             break
         case "bc_auto_sonar":
             thread BCAutoSonarLoop( player )
@@ -1001,6 +1006,9 @@ function BCOnPlayerKilled( player, damageInfo )
 
 function ApplyTitanWeaponBurnCard( titan, cardRef )
 {
+    if ( !IsValid( titan ) )
+        return
+        
     local cardData = GetBurnCardData(cardRef);
     local weaponToTake = null
     local weaponData = GetBurnCardWeapon(cardRef)
@@ -1019,7 +1027,8 @@ function ApplyTitanWeaponBurnCard( titan, cardRef )
             weaponToTake = weapon;
         }
 
-        if(cardData.ctFlags & CT_TITAN_WPN) {
+        if ( cardData.ctFlags & CT_TITAN_WPN )
+        {
             // The titan can be destroyed during the waits below; every entity
             // call after a wait must re-check or it throws on a dead instance.
             if ( !IsValid( titan ) )

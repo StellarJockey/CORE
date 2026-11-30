@@ -1,5 +1,5 @@
 //=========================================================
-//	_utility
+//	_utility FO
 //
 //=========================================================
 
@@ -3399,8 +3399,15 @@ function DrawTracerOverTime( origin, vector, time )
 //------------------------------------------------------------
 function CreatePropDynamic( model, origin = null, angles = null, solidType = 0, fadeDist = -1 )
 {
-	local prop_dynamic = CreateEntity( "prop_dynamic" )
-	prop_dynamic.kv.model = model
+	if ( typeof model != "string" || model == "" )
+    {
+        printl( "WARNING: CreatePropDynamic called with invalid model: " + model )
+        model = "models/dev/empty_model.mdl" // Fallback to a safe model
+    }
+
+    local prop_dynamic = CreateEntity( "prop_dynamic" )
+    prop_dynamic.__KeyValueFromString( "model", model )
+	
 	prop_dynamic.kv.fadedist = fadeDist
 	prop_dynamic.kv.renderamt = 255
 	prop_dynamic.kv.rendercolor = "255 255 255"
@@ -5831,6 +5838,46 @@ function CheckDailyChallengeAchievement( player )
 		player.SetPersistentVar( "cu8achievement.ach_allDailyChallengesForDay", true )
 }
 
+// New implementation of GetPlayerSettingsFieldForClassName with debug prints
+function GetPlayerSettingsFieldForClassName(className, field)
+{
+    // printt("[GetPlayerSettingsFieldForClassName] Called with className='" + className + "', field='" + field + "'");
+
+    // Handle "bodymodel_imc" lookup unchanged
+    if (field == "bodymodel_imc")
+    {
+        local originalValue = OldPlayerSettingsFieldForClassName(className, "bodymodel_imc");
+        // printt("[GetPlayerSettingsFieldForClassName] Returning original 'bodymodel_imc': '" + originalValue + "'");
+        return originalValue;
+    }
+    // Handle "bodymodel_militia" by modifying the "bodymodel_imc" value
+    else if (field == "bodymodel_militia")
+    {
+        // Retrieve the original "bodymodel_imc" value
+        local originalModel = OldPlayerSettingsFieldForClassName(className, "bodymodel_imc");
+
+        // Check if the original model was successfully retrieved
+        if (!originalModel)
+        {
+            return null;
+        }
+
+        // Replace all instances of "imc_" with "mcor_"
+        local modifiedModel = StringReplaceAll(originalModel, "imc_", "mcor_");
+
+		if ( StringContains( modifiedModel, "mcor_spectre" ) )
+        	modifiedModel = StringReplaceAll(originalModel, "mcor_spectre", "mcor_spectre_assault"); // fix Militia spectres
+
+        return modifiedModel;
+    }
+    // For all other fields, delegate to the original function unchanged
+    else
+    {
+        local originalValue = OldPlayerSettingsFieldForClassName(className, field);
+        // printt("[GetPlayerSettingsFieldForClassName] Returning original '" + field + "': '" + originalValue + "'");
+        return originalValue;
+    }
+}
 function IsCoopMatch() {
 	return GetConVarInt("sv_lobbytype") == 1 && GetCurrentPlaylistName() == "coop"
 }

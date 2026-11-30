@@ -1,4 +1,4 @@
-function main()
+function main() // FO
 {
 	Globalize( Wallrun_AddPlayer )
 	Globalize( Wallrun_OnPlayerSpawn )
@@ -200,26 +200,63 @@ function Wallrun_GiveLoadout( player, loadoutTable )
 	{
 		if ( "customPlayerSettings" in player.s )
 		{
-			SetPlayerSetFile( player, player.s.customPlayerSettings )
+			player.SetPlayerSettings( player.s.customPlayerSettings )
+			player.SetPlayerPilotSettings( player.s.customPlayerSettings )
 			delete player.s.customPlayerSettings
+
+			RandomizeHead( player )
 			return
 		}
 
-		SetPlayerSetFile( player, table.playerSetFile )
-	}
-	else
-	{
-		RandomizeHead( player )
+		player.SetPlayerSettings( table.playerSetFile )
+		player.SetPlayerPilotSettings( table.playerSetFile )
+		// *** START NEW MODEL OVERRIDE CODE ***
+		// Now, explicitly determine and set the correct model using the detour function
+		local modelFieldName
+		if ( player.GetTeam() == TEAM_MILITIA )
+		{
+			modelFieldName = "bodymodel_militia"
+		}
+		else // Assume IMC or other default
+		{
+			modelFieldName = "bodymodel_imc"
+		}
+
+		// Use the provided detour function to get the correct model file name
+		local correctModelName = GetPlayerSettingsFieldForClassName( table.playerSetFile, modelFieldName )
+
+		// Check if we got a valid model name
+		if ( correctModelName != null && correctModelName != "" )
+		{
+			// Explicitly set the player's model
+			printt( "Wallrun_GiveLoadout: Setting model for player " + player + " (Team: " + player.GetTeam() + ") using " + modelFieldName + " from " + table.playerSetFile + " -> " + correctModelName )
+			player.SetModel( correctModelName )
+			local skin = 0
+			if ( table.playerSetFile.find("female") != null )  //JFS. Hard Assumption that females are the only pilot models that are skin swaps Should come up with a more elegant way to do this.
+				skin = player.GetTeam() == TEAM_MILITIA ? 1 : 0
+			else
+				skin = 0
+
+			player.SetSkin( skin )
+			printt("SET SKIN " + skin)
+
+		}
+		else
+		{
+			// Log a warning if the model couldn't be determined
+			printt( "Wallrun_GiveLoadout: WARNING - Could not determine correct model name for player " + player + " using playerSetFile '" + table.playerSetFile + "' and field '" + modelFieldName + "'" )
+			// Consider falling back to a default model if needed:
+			// player.SetModel( "models/humans/pilots/imc_pilot_light.mdl" )
+		}
+
 	}
 
+	RandomizeHead( player )
 	ChangeWeaponSkin( player, player.GetTeam() )
 
 	if ( level.onChangeLoadoutCallbacks )
 		foreach ( callbackInfo in level.onChangeLoadoutCallbacks )
 			callbackInfo.func.acall( [callbackInfo.scope, player, table, false] )
-
-	if ( level.onChangeLoadout )
-		level.onChangeLoadout.func.acall( [level.onChangeLoadout.scope, player] )
 }
 
 // Runs the callback of SetCallback_OnCustomPilotPreset on the loadout about to be given. Titanfall Online ran it on its own
@@ -360,12 +397,12 @@ function AdjustDamageForRodeoPlayers( player, damageInfo, attacker )
 
 	local playerParent = titanSoulRodeoed.GetTitan()
 
-	// dont let npcs hurt rodeo player
+	/* // dont let npcs hurt rodeo player
 	if ( attacker.IsNPC() && attacker != playerParent && damageInfo.GetDamageSourceIdentifier() != eDamageSourceId.mp_titanability_smoke )
 	{
 		damageInfo.SetDamage( 0 )
 		return
-	}
+	} */
 
 	local damage = damageInfo.GetDamage()
 

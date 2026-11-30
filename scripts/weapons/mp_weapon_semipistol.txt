@@ -15,6 +15,8 @@ WeaponData
 	"fast_swap_to"									"1"
 	"minimap_reveal_distance"						"32000"
 
+	"hud_icon"										"HUD/dpad_P2011"
+
 	// Menu Stats
 	"stat_damage" 									"35"
 	"stat_range"  									"50"
@@ -30,12 +32,11 @@ WeaponData
 	// Effects
 	"tracer_effect"   								"weapon_tracers_pistol"
 	"tracer_effect_first_person"  					"weapon_tracers_pistol"
+	"impact_effect_table" 							"inc_bullet"
 	"vortex_absorb_effect"							"wpn_vortex_projectile_rifle_FP"
 	"vortex_absorb_effect_third_person"				"wpn_vortex_projectile_rifle"
 	"vortex_absorb_sound"							"Vortex_Shield_AbsorbBulletSmall"
 	"adjust_to_gun_barrel"							"1"
-
-	"sound_dryfire"									"pistol_dryfire"
 
 	"fx_shell_eject_view"							"wpn_shelleject_pistol_FP"
 	"fx_shell_eject_world"							"wpn_shelleject_pistol"
@@ -46,20 +47,23 @@ WeaponData
 	"fx_muzzle_flash_attach"						"muzzle_flash"
 
 	
-	// Sounds
+	//Sounds
+	"sound_dryfire"									"pistol_dryfire"
+	"sound_trigger_pull"							"pistol_dryfire"
+	"sound_trigger_release"							"pistol_dryfire"
 	"fire_sound_1_player_1p"						"Weapon_bulletCasings.Bounce"
 	"fire_sound_1_player_3p"						"Weapon_bulletCasings.Bounce"
 	"fire_sound_2"									"Weapon_P2011_Fire"
 
 	// Network
-	"net_optimize"		                            "1"
+	"net_optimize"		                          	"1"
 
 	// Damage - When Used by Players
 	"damage_type" 									"bullet"
-	"damage_near_distance"							"1050"  // match to search distance and red crosshair range
-	"damage_far_distance" 							"1500"
-	"damage_near_value"   							"60"
-	"damage_far_value"								"45"
+	"damage_near_distance"							"1200"  // "1050"; match to search distance and red crosshair range
+	"damage_far_distance" 							"1700" // "1500"
+	"damage_near_value"   							"70"	// "60"
+	"damage_far_value"								"60"	// "45"
 	"damage_near_value_titanarmor"					"30"
 	"damage_far_value_titanarmor" 					"10"
 	"damage_rodeo" 									"190"
@@ -178,24 +182,33 @@ WeaponData
 	"bob_yaw" 										"1"
 	"bob_roll"										"-0.75"
 
-	// View Drift
-	"viewdrift_hipfire_stand_scale_pitch" 			"0.325"
-	"viewdrift_hipfire_crouch_scale_pitch"			"0.275"
-	"viewdrift_hipfire_air_scale_pitch"   			"0.5"
-	"viewdrift_hipfire_stand_scale_yaw"   			"0.12"
-	"viewdrift_hipfire_crouch_scale_yaw"  			"0.10"
-	"viewdrift_hipfire_air_scale_yaw" 				"0.22"
-	"viewdrift_hipfire_speed_pitch"   				"0.6"
-	"viewdrift_hipfire_speed_yaw" 					"1.22"
+	// Bob_Zoomed
+	"bob_cycle_time_zoomed"  						"0.45"
+	"bob_vert_dist_zoomed"   						"0.01"
+	"bob_horz_dist_zoomed"   						"0.01"
+	"bob_max_speed_zoomed"   						"150"
+	//"bob_pitch_zoomed"   							"0.002"
+	//"bob_yaw_zoomed" 								"-.002"
+	//"bob_roll_zoomed"								".002"
 
-	"viewdrift_ads_stand_scale_pitch" 				"0.3"
-	"viewdrift_ads_crouch_scale_pitch"				"0.3"
-	"viewdrift_ads_air_scale_pitch"   				"0.3"
-	"viewdrift_ads_stand_scale_yaw"   				"0.2"
-	"viewdrift_ads_crouch_scale_yaw"  				"0.2"
-	"viewdrift_ads_air_scale_yaw" 					"0.2"
-	"viewdrift_ads_speed_pitch"   					"0.6"
-	"viewdrift_ads_speed_yaw" 						"1.22"
+	// View Drift
+	"viewdrift_hipfire_stand_scale_pitch" 			"0.0" // "0.325"
+	"viewdrift_hipfire_crouch_scale_pitch"			"0.0" // "0.275"
+	"viewdrift_hipfire_air_scale_pitch"   			"0.0" // "0.5"
+	"viewdrift_hipfire_stand_scale_yaw"   			"0.0" // "0.12"
+	"viewdrift_hipfire_crouch_scale_yaw"  			"0.0" // "0.10"
+	"viewdrift_hipfire_air_scale_yaw" 				"0.0" // "0.22"
+	"viewdrift_hipfire_speed_pitch"   				"0.0" // "0.6"
+	"viewdrift_hipfire_speed_yaw" 					"0.0" // "1.22"
+
+	"viewdrift_ads_stand_scale_pitch" 				"0.0" // "0.3"
+	"viewdrift_ads_crouch_scale_pitch"				"0.0" // "0.3"
+	"viewdrift_ads_air_scale_pitch"   				"0.0" // "0.3"
+	"viewdrift_ads_stand_scale_yaw"   				"0.0" // "0.2"
+	"viewdrift_ads_crouch_scale_yaw"  				"0.0" // "0.2"
+	"viewdrift_ads_air_scale_yaw" 					"0.0" // "0.2"
+	"viewdrift_ads_speed_pitch"   					"0.0" // "0.6"
+	"viewdrift_ads_speed_yaw" 						"0.0" // "1.22"
 
 	// Rumble
 	"fire_rumble"									"pilot_singleshot_weak_fire"
@@ -268,13 +281,14 @@ WeaponData
 	"npc_max_burst"   								"5"
 	"rest_time_between_bursts_min"					"0.2"
 	"rest_time_between_bursts_max"					"0.3"
+	"npc_vortex_block"								"1"
 
 	// WeaponED Unhandled Key/Values and custom script Key/Values
 	"sprintcycle_time"								"0.55"
 	"is_anti_titan"  							    "0"
 
 	// Crosshair
-	"red_crosshair_range" 							"1050"
+	"red_crosshair_range" 							"1200" // "1050"
 
 	// Bodygroups:
 	"bodygroup1_name"	"suppressor_cyl_sm"
@@ -311,9 +325,11 @@ WeaponData
 		}
 		silencer
 		{
-			"fire_sound_2"									"Weapon_P2011_FireSuppressed"
-			"damage_near_value"   							"50"
-			"damage_far_value"								"50"
+			"fire_sound_2"						"Weapon_P2011_FireSuppressed"
+			"damage_near_value"   				"60" // "50"
+			"damage_far_value"					"50" //	"50"
+			"damage_near_distance"				"*0.9"
+			"damage_far_distance"				"*0.9"
 			"bodygroup1_set"					"1"
 
 			//"rumble"  						"4"
@@ -351,6 +367,10 @@ WeaponData
 			"burst_fire_count"				"3"
 			"burst_fire_delay"				"0.28"
 
+			"ammo_stockpile_max"							"150"
+			"ammo_clip_size"   								"15"
+			"ammo_default_total"							"150"
+
 			"viewkick_pitch_hardScale"		"1.2"
 			"viewkick_pitch_base" 			"-0.4"
 			"viewkick_pitch_random"   		"-0.25"
@@ -363,13 +383,6 @@ WeaponData
 			"burst_fire_sound_start"		"Weapon_P2011_Fire_FirstShot"
 			"burst_fire_sound_middle"		"Weapon_P2011_Fire_SecondShot"
 			"burst_fire_sound_end"			"Weapon_P2011_Fire_SecondShot"
-		}
-
-		// Survival: the starting pistol (Titanfall Online mod code 41040)
-		ammo_max
-		{
-			"ammo_stockpile_max"							"1188"
-			"ammo_default_total"							"1188"
 		}
 
 	}
@@ -405,30 +418,11 @@ WeaponData
 		}
 		Burn_Mod //Match BaseWeapon + default color change until override setting.
 		{
+			"inherit_data_from"				"BaseWeapon"
+
 			DefaultElementBehavior
 			{
-				"rotation"					"90"
-				"size_x"					"44"
-				"size_y"					"44"
-				"fade_into_zooming_end"		"0.5"
-				"fade_out_of_zooming_begin"	"0.2"
-				"scale_ads"					"0.5"
-				"fade_while_reloading"		"1"
-				"fade_while_sprinting"		"1"
-				"draw_while_ads"			"0"
-				"draw_while_hip"			"1"
-				"fade_while_zooming"		"1"
 				"default_color"				"246 134 40 255"
-			}
-			Element0
-			{
-				"type"						"spread"
-				"material"					"hud/crosshairs/standard_plus"
-			}
-			Element1
-			{
-				"type"						"spread"
-				"material"					"hud/crosshairs/standard_plus_shadow"
 			}
 		}
 	}

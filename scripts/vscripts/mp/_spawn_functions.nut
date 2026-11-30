@@ -1,5 +1,5 @@
 const AI_FLASH_PROTOTYPE_DIST = 1
-
+// FO
 function main()
 {
 	if ( !IsMultiplayer() )
@@ -560,6 +560,11 @@ function SpawnGunship( vehicle )
 		Assert( 0, "Add IncludeFile( \"_vehicle_gunship_new\" ) to your level" )
 		return
 	}
+
+	// Custom AI gunships have their own movement and hunt logic.
+	if ( "isAIGunship" in vehicle.s )
+		return
+
 	vehicle.SetAISettings( "vehicle" )
 	InitLeanGunship( vehicle )
 	thread VehicleAutoBehavior( vehicle )

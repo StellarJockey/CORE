@@ -1,4 +1,4 @@
-
+// FO
 
 function GetCurrentPlaylistVarFloat( val, useVal )
 {
@@ -452,6 +452,9 @@ function ShouldDoReplay( player, attacker, replayTime )
 
 	if ( attacker == player )
 		return false
+	
+	if ( GetCurrentPlaylistName() == "campaign_carousel" ) // kill replay cuts off the story dialogue
+		return false
 
 	// Check for connectTime property existence (for replay buffer check)
 	if ( !( "connectTime" in player ) || !( "connectTime" in attacker ) )
@@ -833,6 +836,7 @@ function GetEntityOwningPlayer( entity )
 		local owner = current.GetOwner()
 		if ( !IsValid( owner ) || owner == current )
 			break
+
 		current = owner
 	}
 
@@ -1017,6 +1021,7 @@ function ClampToWorldspace( origin )
 	origin.y = clamp( origin.y, -32768, 32768 )
 	origin.z = clamp( origin.z, -32768, 32768 )
 }
+
 
 function UseReturnTrue( user, usee )
 {
@@ -2064,22 +2069,35 @@ function ShouldRunEvac()
 		if ( GameRules.GetGameMode() == COOPERATIVE )
 			return true
 
-		//Return false if there are no players connected on either team
-		local losingTeam = GetOtherTeam( winningTeam )
+        local losingTeam = GetOtherTeam( winningTeam )
+        local playlist = GetCurrentPlaylistName()
 
-		if ( GetPlayerArrayOfTeam( winningTeam ).len() == 0 )
-			return false
+        // Check if WINNING team is empty (happens when you lose solo)
+        if ( GetPlayerArrayOfTeam( winningTeam ).len() == 0 )
+        {
+            // Proceed if we are in Campaign OR Attrition OR Hardpoint
+            if ( playlist != "campaign_carousel" && playlist != "at" && playlist != "cp" && playlist != "ctf" )
+                return false
+        }
 
-		if ( GetPlayerArrayOfTeam( losingTeam ).len() == 0 )
-			return false
+        // Check if LOSING team is empty (happens when you win solo)
+        if ( GetPlayerArrayOfTeam( losingTeam ).len() == 0 )
+        {
+            // ONLY proceed if we are in Campaign (to see the cutscenes)
+            if ( playlist != "campaign_carousel" )
+                return false
+        }
 
-		if ( IsPilotEliminationBased() && IsTeamEliminated( losingTeam ) && GameTeams.GetNumLivingPlayers( losingTeam ) == 0 )
-			return false
-	}
+        if ( IsPilotEliminationBased() && IsTeamEliminated( losingTeam ) && GameTeams.GetNumLivingPlayers( losingTeam ) == 0 )
+        {
+            if ( playlist != "campaign_carousel" )
+                return false
+        }
+    }
 
 	return true
 }
-
+	
 
 function HackGetDeltaToRef( origin, angles, ent, anim )
 {
@@ -2814,16 +2832,24 @@ function ShouldEnterSuddenDeath( winningTeam )
 
 const ATTRITION_SCORE_TITAN   = 5
 const ATTRITION_SCORE_PILOT   = 4
+const ATTRITION_SCORE_GUNSHIP = 3
 const ATTRITION_SCORE_GRUNT   = 1
 const ATTRITION_SCORE_SPECTRE = 1
+const ATTRITION_SCORE_DRONE   = 1
 const ATTRITION_SCORE_MARVIN  = 0
 
 function AttritionScoreValueForVictim( victim )
 {
 	if ( victim.IsPlayer() )
 		return ATTRITION_SCORE_PILOT
+	else if ( "combatDrone" in victim.s )
+		return ATTRITION_SCORE_DRONE
+	else if ( victim.IsNPC() && ( "isPilot" in victim.s || "isPilotProp" in victim.s || "isGhostPilot" in victim.s ) )
+		return ATTRITION_SCORE_PILOT
 	else if ( victim.IsTitan() && !victim.IsPlayer() )
 		return ATTRITION_SCORE_TITAN
+	else if ( victim.IsNPC() && victim.IsDropship() && ( "dogfighter" in victim.s ) )
+		return ATTRITION_SCORE_GUNSHIP
 	else if ( victim.IsNPC() && victim.IsSpectre() )
 		return ATTRITION_SCORE_SPECTRE
 	else if ( victim.IsNPC() && victim.IsMarvin() )

@@ -1,4 +1,4 @@
-const SMART_AMMO_DEFAULT_AIM_ATTACHMENT = "CHESTFOCUS"
+const SMART_AMMO_DEFAULT_AIM_ATTACHMENT = "CHESTFOCUS" // FO
 const SMART_AMMO_AI_AIM_ATTACHMENT = "HEADSHOT"
 const SMART_AMMO_GRENADE_AIM_ATTACHMENT = "LIGHT" //Satchels have LIGHT others grenades default to worldspace.
 const TARGET_SET_FRACTION = 0.0001 //This target.fraction is set so the target is not seen as new.
@@ -601,17 +601,24 @@ function SmartPistol_DamagedPlayerOrNPC( ent, damageInfo )
 	if ( !IsValid( ent ) )
 		return
 
+	local isPilot = false
+	if ( "isPilot" in ent.s || "isGhostPilot" in ent.s )
+		isPilot = true
+
 	local maxHealth = ent.GetMaxHealth()
 	local damage = damageInfo.GetDamage()
 
 	if ( ent.IsSpectre() )
 	{
-		damageInfo.SetDamage( (maxHealth / 2) + 1 )
+		damageInfo.SetDamage( (maxHealth / 4) + 1 )
 	}
-	else if ( ent.IsSoldier() )
+	else if ( ent.IsSoldier() && isPilot )
 	{
-		if ( damage < maxHealth )
-			damageInfo.SetDamage( maxHealth )
+		damageInfo.SetDamage( (maxHealth / 3) + 1 )
+	}
+	else if ( ent.IsSoldier() && !isPilot )
+	{
+		damageInfo.SetDamage( (maxHealth / 2) + 1 )
 	}
 	else if ( ent.IsPlayer() && damageInfo.GetCustomDamageType() & DF_MAX_RANGE )
 	{

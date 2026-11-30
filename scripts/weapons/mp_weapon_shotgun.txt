@@ -27,14 +27,17 @@ WeaponData
 
 	// Effects
 	"tracer_effect"   								"weapon_tracers_shotgun"
+	"tracer_effect_first_person"   					"weapon_tracers_shotgun"
 	"impact_effect_table" 							"inc_bullet"
 	"vortex_absorb_effect"							"wpn_vortex_projectile_shotgun_FP"
 	"vortex_absorb_effect_third_person"				"wpn_vortex_projectile_shotgun"
 	"vortex_absorb_sound"							"Vortex_Shield_AbsorbBulletSmall"
 	"adjust_to_gun_barrel"							"1"
 
+	// Sounds
 	"sound_dryfire"									"shotgun_dryfire"
-
+	"sound_trigger_pull"							"shotgun_dryfire"
+	"sound_trigger_release"							"shotgun_dryfire"
 	"fx_shell_eject_view"							"wpn_shelleject_shotshell_FP"
 	"fx_shell_eject_world"							"wpn_shelleject_shotshell"
 	"fx_shell_eject_attach"							"shell"
@@ -43,10 +46,14 @@ WeaponData
 	"fx_muzzle_flash_world"							"mflash_shotgun_FULL"
 	"fx_muzzle_flash_attach"						"muzzle_flash"
 
+	//Sounds
+	"fire_sound_1_player_1p"						"Weapon_shellCasings.Bounce"
+	"fire_sound_1_player_3p"						"Weapon_shellCasings.Bounce"
+
 	// Damage - When Used by Players
 	"damage_type" 									"buckshot"
-	"damage_near_distance"							"270"
-	"damage_far_distance" 							"850"
+	"damage_near_distance"							"350"  // "270"
+	"damage_far_distance" 							"1000" // "850"
 	"damage_near_value"   							"285"
 	"damage_far_value"								"30"
 	"damage_falloff_type"							"inverse"
@@ -56,17 +63,17 @@ WeaponData
 	"damage_rodeo" 									"550"
 
 	// Damage - When Used by NPCs
-	"npc_damage_near_distance"						"100"
-	"npc_damage_far_distance" 						"1200"
-	"npc_damage_near_value"   						"50"
-	"npc_damage_far_value"							"25"
-	"npc_damage_near_value_titanarmor"				"40"
-	"npc_damage_far_value_titanarmor" 				"0"
+	"npc_damage_near_distance"						"125"
+	"npc_damage_far_distance" 						"1000"
+	"npc_damage_near_value"   						"200"
+	"npc_damage_far_value"							"30"
+	"npc_damage_near_value_titanarmor"				"130"
+	"npc_damage_far_value_titanarmor" 				"10"
 
 	"impulse_force"   								"800"
 
-	"critical_hit_damage_scale"						"2.0"
-	"critical_hit"									"0"
+	"critical_hit_damage_scale"						"1.5"
+	"critical_hit"									"1"
 
 	// Ammo
 	"ammo_stockpile_max"							"60"
@@ -95,7 +102,7 @@ WeaponData
 	"allow_empty_click"   							"1"
 	"empty_reload_only"   							"0"
 	"trigger_snipercam"   							"0"
-	"allow_headshots" 								"0"
+	"allow_headshots" 								"1"
 	"primary_fire_does_not_block_sprint"			"0"
 	"ads_move_speed_scale"							"0.5"
 	"aimassist_disable_hipfire"						"0"
@@ -163,24 +170,33 @@ WeaponData
 	"bob_yaw" 										"0.5"
 	"bob_roll"										"-0.75"
 
-	// View Drift
-	"viewdrift_hipfire_stand_scale_pitch" 			"0.325"
-	"viewdrift_hipfire_crouch_scale_pitch"			"0.275"
-	"viewdrift_hipfire_air_scale_pitch"   			"0.5"
-	"viewdrift_hipfire_stand_scale_yaw"   			"0.12"
-	"viewdrift_hipfire_crouch_scale_yaw"  			"0.10"
-	"viewdrift_hipfire_air_scale_yaw" 				"0.22"
-	"viewdrift_hipfire_speed_pitch"   				"0.6"
-	"viewdrift_hipfire_speed_yaw" 					"1.22"
+	// Bob_Zoomed
+	"bob_cycle_time_zoomed"  						"0.45"
+	"bob_vert_dist_zoomed"   						"0.01"
+	"bob_horz_dist_zoomed"   						"0.01"
+	"bob_max_speed_zoomed"   						"150"
+	//"bob_pitch_zoomed"   							"0.002"
+	//"bob_yaw_zoomed" 								"-.002"
+	//"bob_roll_zoomed"								".002"
 
-	"viewdrift_ads_stand_scale_pitch" 				"0.3"
-	"viewdrift_ads_crouch_scale_pitch"				"0.3"
-	"viewdrift_ads_air_scale_pitch"   				"0.3"
-	"viewdrift_ads_stand_scale_yaw"   				"0.12"
-	"viewdrift_ads_crouch_scale_yaw"  				"0.12"
-	"viewdrift_ads_air_scale_yaw" 					"0.12"
-	"viewdrift_ads_speed_pitch"   					"0.6"
-	"viewdrift_ads_speed_yaw" 						"1.22"
+	// View Drift
+	"viewdrift_hipfire_stand_scale_pitch" 			"0.0" // "0.325"
+	"viewdrift_hipfire_crouch_scale_pitch"			"0.0" // "0.275"
+	"viewdrift_hipfire_air_scale_pitch"   			"0.0" // "0.5"
+	"viewdrift_hipfire_stand_scale_yaw"   			"0.0" // "0.12"
+	"viewdrift_hipfire_crouch_scale_yaw"  			"0.0" // "0.10"
+	"viewdrift_hipfire_air_scale_yaw" 				"0.0" // "0.22"
+	"viewdrift_hipfire_speed_pitch"   				"0.0" // "0.6"
+	"viewdrift_hipfire_speed_yaw" 					"0.0" // "1.22"
+
+	"viewdrift_ads_stand_scale_pitch" 				"0.0" // "0.3"
+	"viewdrift_ads_crouch_scale_pitch"				"0.0" // "0.3"
+	"viewdrift_ads_air_scale_pitch"   				"0.0" // "0.3"
+	"viewdrift_ads_stand_scale_yaw"   				"0.0" // "0.12"
+	"viewdrift_ads_crouch_scale_yaw"  				"0.0" // "0.12"
+	"viewdrift_ads_air_scale_yaw" 					"0.0" // "0.12"
+	"viewdrift_ads_speed_pitch"   					"0.0" // "0.6"
+	"viewdrift_ads_speed_yaw" 						"0.0" // "1.22"
 
 	// Rumble
 	"fire_rumble"									"pilot_singleshot_strong_fire"
@@ -252,6 +268,7 @@ WeaponData
 	"npc_max_burst"									"1"
 	"rest_time_between_bursts_min"					"0.5"
 	"rest_time_between_bursts_max"					"0.5"
+	"npc_vortex_block"								"1"
 
 	// WeaponED Unhandled Key/Values and custom script Key/Values
 	"bob_tilt_angle"  								"0.5"
@@ -300,11 +317,27 @@ WeaponData
 			"reloadempty_time"							"*0.7"
 			"reloadempty_time_late1"					"*0.7"
 		}
+		pas_run_and_gun
+		{
+			"primary_fire_does_not_block_sprint"			"1"
+			"crosshair_force_sprint_fade_disabled"          "1"
+		}
 		extended_ammo
 		{
 			"ammo_stockpile_max"						"90"
 			"ammo_clip_size"   							"9"
 			"ammo_default_total"						"90"
+		}
+		"auto_converter"
+		{
+			"fire_rate"                         "2.3"
+			"fire_mode"                         "auto"
+			"damage_near_value"   				"215"
+			"damage_rodeo" 						"400"
+
+			"ammo_stockpile_max"				"80"
+			"ammo_clip_size"   					"8"
+			"ammo_default_total"				"80"
 		}
 		recoil_compensator
 		{
@@ -327,9 +360,13 @@ WeaponData
 			"viewkick_yaw_base"   							"*0.7"
 			"viewkick_yaw_random" 							"*0.7"
 
-			"damage_near_distance"							"250"
-			"damage_near_value"   							"210"
+			"damage_near_value"   							"260" // "210"
 			"damage_far_value"								"28"
+			"damage_near_distance"							"*0.9" // "250"
+			"damage_far_distance"							"*0.9"
+
+			"npc_damage_near_value"   						"180" 
+			"npc_damage_far_value"							"20"
 
 			//"rumble"  									"4"
 			//"tracer_effect"   							"weapon_tracers_pistol"
@@ -349,8 +386,19 @@ WeaponData
 			"spread_crouch_ads"  							"10"
 			"spread_air_hip"	   							"10"
 			"spread_air_ads"   								"10"
-			"damage_near_value"   							"/1.2"
-			"damage_far_value"								"/1.2"
+			"damage_near_value"   							"/1.1"
+			"damage_far_value"								"/1.1"
+		}
+		"pump_action"
+		{
+			"damage_near_value"								"*1.35"
+			"damage_far_value"								"*1.35"
+			"damage_rodeo"									"*1.35"
+			"fire_rate" 									"3.5"
+			"rechamber_time"								"1.0"
+
+			"damage_near_distance"							"400"
+			"damage_far_distance" 							"1100"
 		}
 		twin_slug
 		{
@@ -377,13 +425,6 @@ WeaponData
 			"viewkick_yaw_hardScale"  						"1.5"
 			"is_burn_mod"		"1"
 		}
-
-		damage_x15
-		{
-			"crosshair_index"								"1"
-			"damage_near_value"								"*1.5"
-			"damage_far_value"								"*1.5"
-		}
 	}
 
 
@@ -396,12 +437,13 @@ WeaponData
 				"size_x"					"36"
 				"size_y"					"36"
 				"rotation"					"180"
-				"fade_into_zooming_end"		"0.1"
-				"fade_out_of_zooming_begin"	"0.1"
+				//"fade_into_zooming_end"		"0.1"
+				//"fade_out_of_zooming_begin"	"0.1"
 				"fade_while_sprinting"		"1"
 				"fade_while_reloading"		"1"
 				"fade_while_zooming"		"1"
 				"draw_while_ads"			"0"
+				"draw_while_hip"			"1"
 			}
 			Element0
 			{
@@ -420,51 +462,12 @@ WeaponData
 		}
 		BurnCardMod //Match BaseWeapon + default color change until override setting.
 		{
+			"inherit_data_from"				"BaseWeapon"
+
 			DefaultElementBehavior
 			{
-				"size_x"					"36"
-				"size_y"					"36"
-				"rotation"					"180"
-				"fade_into_zooming_end"		"0.1"
-				"fade_out_of_zooming_begin"	"0.1"
-				"fade_while_sprinting"		"1"
-				"fade_while_reloading"		"1"
-				"fade_while_zooming"		"1"
-				"draw_while_ads"			"0"
 				"default_color"				"246 134 40 255"
 			}
-			Element0
-			{
-				"type"						"spread"
-				"material"					"hud/crosshairs/crosshair_pilot_shotgun_outer_ring_arc"
-				"spread_initial_angle"		"45"
-				"spread_initial_offset"		"-3"
-			}
-			Element1
-			{
-				"type"						"spread"
-				"material"					"hud/crosshairs/crosshair_pilot_shotgun_outer_ring_arc_shadow"
-				"spread_initial_angle"		"45"
-				"spread_initial_offset"		"-3"
-			}
-		}
-	}
-
-	TextureData
-	{
-		"crosshair"
-		{
-			"file"									"vgui/hud/crosshairs/crosshair_pilot_shotgun_outer_ring_arc"
-			"x"   									"0"
-			"y"   									"0"
-			"width"   								"72"
-			"height"  								"72"
-		}
-		"crosshair_zoom"
-		{
-		}
-		"autoaim"
-		{
 		}
 	}
 }

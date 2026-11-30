@@ -1,5 +1,5 @@
 
-function PrintObject( obj, indent, depth, maxDepth )
+function PrintObject( obj, indent, depth, maxDepth ) // FO
 {
 	if ( IsTable( obj ) )
 	{
@@ -306,16 +306,10 @@ function IsLobby()
 
 function GetEnemyTeam( team )
 {
-	Assert( team == TEAM_IMC || team == TEAM_MILITIA || ( team >= TEAM_SPECTRE && team < TEAM_COUNT ) )
+	Assert( team == TEAM_IMC || team == TEAM_MILITIA )
 
 	//if ( IsFFABased() )
 	//	return team
-
-	// Survival, as in Titanfall Online: TEAM_SPECTRE -> TEAM_SURVIVAL0 -> ... -> TEAM_SURVIVAL_LAST -> TEAM_SPECTRE
-	if ( team >= TEAM_SPECTRE && team < TEAM_SURVIVAL_LAST )
-		return team + 1
-	if ( team == TEAM_SURVIVAL_LAST )
-		return TEAM_SPECTRE
 
 	if ( team == TEAM_IMC )
 		return TEAM_MILITIA
@@ -1356,7 +1350,7 @@ function IsMultiGamemodePlaylist( playlist = null )
 	{
 		case CAMPAIGN:
 		case VARIETY_PACK:
-		case DEADLY_GROUND:
+		// case DEADLY_GROUND:
 		case "all_mini":
 			return true
 	}

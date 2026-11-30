@@ -27,6 +27,8 @@ WeaponData
 
 	// Effects
 	"tracer_effect"   								"weapon_tracers"
+	"tracer_effect_first_person"   					"weapon_tracers"
+	"impact_effect_table" 							"inc_bullet"
 	"vortex_absorb_effect"							"wpn_vortex_projectile_rifle_FP"
 	"vortex_absorb_effect_third_person"				"wpn_vortex_projectile_rifle"
 	"vortex_absorb_sound"							"Vortex_Shield_AbsorbBulletSmall"
@@ -43,7 +45,7 @@ WeaponData
 	//Sounds
 	"sound_dryfire"									"assault_rifle_dryfire"
 	"sound_trigger_pull"							"assault_rifle_dryfire"
-//	"sound_trigger_release"							"assault_rifle_dryfire"
+	"sound_trigger_release"							"assault_rifle_dryfire"
 	"fire_sound_1_player_1p"						"Weapon_bulletCasings.Bounce"
 	"fire_sound_1_player_3p"						"Weapon_bulletCasings.Bounce"
 	"fire_sound_2"									"Weapon_R1SMG1.SecondShot1"
@@ -70,14 +72,14 @@ WeaponData
 	"damage_leg_scale"								"1.0"
 
 	// Damage - When Used by NPCs
-	"rest_time_between_bursts_min"					"0.5"
+	"rest_time_between_bursts_min"					"0.2"
 	"rest_time_between_bursts_max"					"1.0"
-	"npc_damage_near_distance"						"2000"
-	"npc_damage_far_distance" 						"2400"
-	"npc_damage_near_value"   						"30"
-	"npc_damage_far_value"							"20"
-	"npc_damage_near_value_titanarmor"				"0"
-	"npc_damage_far_value_titanarmor" 				"0"
+	"npc_damage_near_distance"						"1450" // "2000"
+	"npc_damage_far_distance" 						"2100" // "2400"
+	"npc_damage_near_value"   						"50"
+	"npc_damage_far_value"							"40"
+	"npc_damage_near_value_titanarmor"				"25"
+	"npc_damage_far_value_titanarmor" 				"25"
 
 	"explosionradius" 								"0"
 	"critical_hit_damage_scale"						"2.0"
@@ -126,13 +128,13 @@ WeaponData
 	"spread_crouch_hip"   							"4.5"
 	"spread_air_hip"  								"11.0"
 
-	"spread_stand_ads"								"0.35"
+	"spread_stand_ads"								"0.4" // "0.35"
 	"spread_crouch_ads"   							"0.35"
 	"spread_air_ads"  								"0.5"
 
-	"spread_kick_on_fire_stand_hip"   				"0.5"
+	"spread_kick_on_fire_stand_hip"   				"0.6" // "0.5"
 	"spread_kick_on_fire_crouch_hip"  				"0.5"
-	"spread_kick_on_fire_air_hip" 					"0.5"
+	"spread_kick_on_fire_air_hip" 					"0.6" // "0.5"
 
 	"spread_kick_on_fire_stand_ads"   				".075"
 	"spread_kick_on_fire_crouch_ads"  				".05"
@@ -142,9 +144,9 @@ WeaponData
 	"spread_max_kick_crouch_hip"  					"5.0"
 	"spread_max_kick_air_hip" 						"8.0"
 
-	"spread_max_kick_stand_ads"   					"0.4"
+	"spread_max_kick_stand_ads"   					"0.6" // "0.4"
 	"spread_max_kick_crouch_ads"  					"0.4"
-	"spread_max_kick_air_ads" 						"0.4"
+	"spread_max_kick_air_ads" 						"0.9" // "0.4"
 
 	"spread_decay_delay"  							"0.1"
 	"spread_decay_rate"   							"4"
@@ -155,19 +157,19 @@ WeaponData
 	"viewkick_spring" 								"rspn101"
 
 	"viewkick_pitch_base" 							"-0.35"
-	"viewkick_pitch_random"   						"0.2"
+	"viewkick_pitch_random"   						"0.5" // "0.2"
 	"viewkick_pitch_softScale"						"1.0"
 	"viewkick_pitch_hardScale"						"1.0"
 
 	"viewkick_yaw_base"   							"0.0"
-	"viewkick_yaw_random" 							"0.3"
+	"viewkick_yaw_random" 							"0.5" // "0.3"
 	"viewkick_yaw_random_innerexclude"				"0.15"
 	"viewkick_yaw_softScale"  						"1.2"
 	"viewkick_yaw_hardScale"  						"0.8"
 
 	"viewkick_roll_base"  							"0"
-	"viewkick_roll_randomMin" 						"0.1"
-	"viewkick_roll_randomMax" 						"0.2"
+	"viewkick_roll_randomMin" 						"0.3" // "0.1"
+	"viewkick_roll_randomMax" 						"0.4" // "0.2"
 	"viewkick_roll_softScale" 						"0.2"
 	"viewkick_roll_hardScale" 						"1.85"
 
@@ -212,24 +214,33 @@ WeaponData
 	"bob_yaw" 										"1"
 	"bob_roll"										"-0.75"
 
-	// View Drift
-	"viewdrift_hipfire_stand_scale_pitch" 			"0.325"
-	"viewdrift_hipfire_crouch_scale_pitch"			"0.275"
-	"viewdrift_hipfire_air_scale_pitch"   			"0.5"
-	"viewdrift_hipfire_stand_scale_yaw"   			"0.12"
-	"viewdrift_hipfire_crouch_scale_yaw"  			"0.10"
-	"viewdrift_hipfire_air_scale_yaw" 				"0.22"
-	"viewdrift_hipfire_speed_pitch"   				"0.6"
-	"viewdrift_hipfire_speed_yaw" 					"1.22"
+	// Bob_Zoomed
+	"bob_cycle_time_zoomed"  						"0.45"
+	"bob_vert_dist_zoomed"   						"0.01"
+	"bob_horz_dist_zoomed"   						"0.01"
+	"bob_max_speed_zoomed"   						"150"
+	//"bob_pitch_zoomed"   							"0.002"
+	//"bob_yaw_zoomed" 								"-.002"
+	//"bob_roll_zoomed"								".002"
 
-	"viewdrift_ads_stand_scale_pitch" 				"0.53"
-	"viewdrift_ads_crouch_scale_pitch"				"0.27"
-	"viewdrift_ads_air_scale_pitch"   				"0.75"
-	"viewdrift_ads_air_scale_yaw" 					"0.65"
-	"viewdrift_ads_stand_scale_yaw"   				"0.34"
-	"viewdrift_ads_crouch_scale_yaw"  				"0.17"
-	"viewdrift_ads_speed_pitch"   					"0.9"
-	"viewdrift_ads_speed_yaw" 						"1.62"
+	// View Drift
+	"viewdrift_hipfire_stand_scale_pitch" 			"0.0" // "0.325"
+	"viewdrift_hipfire_crouch_scale_pitch"			"0.0" // "0.275"
+	"viewdrift_hipfire_air_scale_pitch"   			"0.0" // "0.5"
+	"viewdrift_hipfire_stand_scale_yaw"   			"0.0" // "0.12"
+	"viewdrift_hipfire_crouch_scale_yaw"  			"0.0" // "0.10"
+	"viewdrift_hipfire_air_scale_yaw" 				"0.0" // "0.22"
+	"viewdrift_hipfire_speed_pitch"   				"0.0" // "0.6"
+	"viewdrift_hipfire_speed_yaw" 					"0.0" // "1.22"
+
+	"viewdrift_ads_stand_scale_pitch" 				"0.0" // "0.53"
+	"viewdrift_ads_crouch_scale_pitch"				"0.0" // "0.27"
+	"viewdrift_ads_air_scale_pitch"   				"0.0" // "0.75"
+	"viewdrift_ads_air_scale_yaw" 					"0.0" // "0.65"
+	"viewdrift_ads_stand_scale_yaw"   				"0.0" // "0.34"
+	"viewdrift_ads_crouch_scale_yaw"  				"0.0" // "0.17"
+	"viewdrift_ads_speed_pitch"   					"0.0" // "0.9"
+	"viewdrift_ads_speed_yaw" 						"0.0" // "1.62"
 
 	// Rumble
 	"fire_rumble"									"pilot_autoshot_mid_fire"
@@ -299,7 +310,8 @@ WeaponData
 	"npc_min_range_secondary" 						"0"
 	"npc_max_range_secondary" 						"2500"
 	"npc_min_burst"   								"2"
-	"npc_max_burst"   								"3"
+	"npc_max_burst"   								"5"
+	"npc_vortex_block"								"1"
 
 	// WeaponED Unhandled Key/Values and custom script Key/Values
 	"deployfirst_time"								"1.25"
@@ -384,7 +396,7 @@ WeaponData
 		single_shot
 		{
 			//SINGLE SHOT
-			"description" 					"Semi-Automatic Variant"
+			//"description" 					"Semi-Automatic Variant"
 
 			"fire_mode"   					"semi-auto"
 			"ammo_clip_size"				"12"
@@ -398,14 +410,14 @@ WeaponData
 		burst
 		{
 			//BURST_FIRE
-			"description" 					"Burstfire Variant"
+			//"description" 					"Burstfire Variant"
 
 			"fire_mode"   					"semi-auto"
 			"burst_fire_count"				"3"
 			"burst_fire_delay"				"0.2"
 			"fire_rate"   					"18"
-			"viewkick_pitch_base"			"* 1.7"
-			"viewkick_pitch_random"			"* 1.7"
+			// "viewkick_pitch_base"			"* 1.7"
+			// "viewkick_pitch_random"			"* 1.7"
 			"fire_sound_2"					""
 			"burst_fire_sound_start"		"Weapon_R1SMG1.FirstShotBurst"
 			"burst_fire_sound_middle"		"Weapon_R1SMG1.SecondShotBurst"
@@ -429,8 +441,17 @@ WeaponData
 			"bodygroup8_set"					"1"
 			"damage_near_value"   				"49"
 			"damage_far_value"					"34"
+			"damage_near_distance"				"*0.9"
+			"damage_far_distance"				"*0.9"
+
+			"npc_damage_near_value"   				"49"
+			"npc_damage_far_value"					"34"
+			"npc_damage_near_distance"				"*0.9"
+			"npc_damage_far_distance"				"*0.9"
+
 			//"rumble"  						"4"
 			"tracer_effect"   					"weapon_tracers_pistol"
+			"tracer_effect_first_person"   		"weapon_tracers_pistol"
 			"minimap_reveal_distance"			"1"
 			"fire_sound_2"						""
 			"fx_muzzle_flash_view"				"wpn_muzzleflash_pistol_sup_FP"
@@ -507,12 +528,6 @@ WeaponData
 			"is_burn_mod"		"1"
 		}
 
-		damage_x15
-		{
-			"crosshair_index"								"1"
-			"damage_near_value"								"*1.5"
-			"damage_far_value"								"*1.5"
-		}
 	}
 
 
